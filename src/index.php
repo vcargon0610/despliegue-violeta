@@ -27,16 +27,15 @@ $result = $conn->query("SELECT id, ip_cliente, fecha FROM visitas ORDER BY id DE
 <body style="font-family: Arial, sans-serif; margin: 2rem; background: #f8f9fa;">
     <div style="background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
         <h1>Portal Web en Contenedor Docker</h1>
-        <p><strong>Alumno/a:</strong> Antonio García López (MV Servidor: 10.10.1.10)</p>
+        <p><strong>Alumno/a:</strong> Violeta (MV Servidor: 10.10.4.10)</p>
         <p><strong>ID Contenedor (Hostname):</strong> <?= gethostname() ?></p>
         <hr>
         <h3>Últimas 10 visitas registradas en MariaDB:</h3>
         <ul>
-            <?php while ($row = $result->fetch_assoc()): ?>
-                <li><strong>#<?= $row['id'] ?></strong> | IP: <?= $row['ip_cliente'] ?> | Fecha: <?= $row['fecha'] ?></li>
-            <?php endwhile; ?>
+        <?php while ($row = $result->fetch_assoc()): ?>
+            <li><strong>#<?= $row['id'] ?></strong> | IP: <?= $row['ip_cliente'] ?> | Fecha: <?= $row['fecha'] ?></li>
+        <?php endwhile; ?>
         </ul>
     </div>
 </body>
 </html>
- 

@@ -1,0 +1,9 @@
+CREATE DATABASE IF NOT EXISTS centro_db;
+USE centro_db;
+
+CREATE TABLE IF NOT EXISTS visitas (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    ip_cliente VARCHAR(45) NOT NULL,
+    navegador VARCHAR(255) DEFAULT 'Desconocido',
+    fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

@@ -1,0 +1,50 @@
+services:
+  web:
+    build: .
+    container_name: web_daw
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: db
+      DB_NAME: centro_db
+      DB_USER: usuario_daw
+      DB_PASS: secreto123
+    volumes:
+      - ./src:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - red_interna
+    restart: unless-stopped
+
+  db:
+    image: mariadb:11
+    container_name: db_daw
+    environment:
+      MARIADB_ROOT_PASSWORD: root_password_123
+      MARIADB_DATABASE: centro_db
+      MARIADB_USER: usuario_daw
+      MARIADB_PASSWORD: secreto123
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    networks:
+      - red_interna
+    restart: unless-stopped
+
+volumes:
+  db_data:
+
+networks:
+  red_interna:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
